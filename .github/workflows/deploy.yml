@@ -1,0 +1,54 @@
+name: Deploy
+
+# Started from the Actions tab or by Tenheads (workflow_dispatch). Tenheads reads the
+# GitHub deployment this records to fill its delivery grid (#32).
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        default: staging
+      ref:
+        description: Commit, tag or branch to deploy
+        required: false
+        default: main
+
+permissions:
+  contents: read
+  packages: write
+  deployments: write
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}   # add required reviewers to "production" in repo settings
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}" }
+      - id: v
+        run: echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push images
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          repo=$(echo "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')
+          for app in api web; do
+            img="ghcr.io/${owner}/${repo}-${app}"
+            docker build -f "apps/${app}/Dockerfile" --target prod \
+              -t "${img}:${{ steps.v.outputs.sha }}" -t "${img}:${{ inputs.environment }}" .
+            docker push --all-tags "${img}"
+          done
+      - name: Hand over to the host
+        run: |
+          echo "TODO(deploy-target): pull ghcr.io images tagged ${{ steps.v.outputs.sha }} on the ${{ inputs.environment }} host."
+          echo "Images are pushed; GitHub records this run as a deployment to '${{ inputs.environment }}'."

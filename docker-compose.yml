@@ -1,0 +1,16 @@
+services:
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: dev }
+    env_file: .env
+    ports: ["127.0.0.1:3001:3001"]
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/test:/app/apps/api/test
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile, target: dev }
+    env_file: .env
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./apps/web/app:/app/apps/web/app
+      - ./apps/web/lib:/app/apps/web/lib
+    depends_on: [api]
