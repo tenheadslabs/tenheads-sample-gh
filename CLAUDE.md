@@ -7,7 +7,8 @@ This repo was set up from the Tenheads **App development** playbook. Follow it.
 - `apps/web` — Next.js (App Router). Pages in `app/`, shared code in `lib/`. Unit tests beside the code (`*.test.ts`, Vitest).
 
 ## Rules
-- Branches `<type>/<KEY>-<slug>`, commits `<KEY>: <summary>`; never commit to `main`.
+- Branches `<type>/<KEY>-<slug>`, commits `<KEY>: <summary>`; never commit to `main`. Here the key is the issue number (`#12`), and a story's PR says `Closes #12`.
+- Never change `docs/`: it is the project wiki, written only by Tenheads.
 - Validate all input with DTOs (`class-validator`); return errors through Nest's exceptions, never raw throws.
 - Config only from environment variables; add new ones to `.env.example` with a comment.
 - No secrets, personal data or generated output in commits.

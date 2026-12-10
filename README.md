@@ -1,6 +1,6 @@
-# Tenheads Sample
+# Tenheads Sample (GitHub-only)
 
-API (NestJS) and web app (Next.js) in one repo, set up by Tenheads.
+API (NestJS) and web app (Next.js) in one repo, set up by Tenheads. This copy runs on GitHub alone: the wiki is markdown in `docs/` and the tracker is GitHub Issues with a Project board. It is public and holds no secrets.
 
 | Part | Folder | Port |
 |---|---|---|
@@ -34,8 +34,12 @@ docker compose run --rm api npm run lint
 ## Delivery
 
 - `ci.yml` runs lint, tests and build on every push and PR.
-- `deploy.yml` builds the images, pushes them to GitHub Container Registry and records a deployment to the chosen environment (`staging` or `production`). Run it from the Actions tab or let Tenheads trigger it. The actual hand-over to a host is one step marked `TODO(deploy-target)`.
+- `deploy.yml` is a no-cost stand-in for a deploy: it checks out the chosen ref and records the exact commit as a deployment to `staging` or `production`. Nothing is built, pushed or shipped. Run it from the Actions tab or let Tenheads trigger it.
 
 ## Conventions
 
-See `CLAUDE.md`. Requirements live in the project wiki; every change links to a work item key.
+See `CLAUDE.md`.
+
+- **Wiki:** `docs/`. Requirements and decisions are written only by Tenheads, through pull requests it merges once they're approved in Tenheads. The folder is locked by `CODEOWNERS` and a ruleset that only the Tenheads app may bypass.
+- **Tracker:** GitHub Issues. A story's status is the Project board's Status field.
+- **Links:** every change names its issue (`#12`), and a story's PR says `Closes #12`.
