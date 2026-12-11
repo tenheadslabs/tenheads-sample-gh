@@ -18,9 +18,9 @@ describe('Items API (e2e)', () => {
     await app.close();
   });
 
-  it('GET /api/health returns ok', () =>
+  it('GET /api/health returns ok with the version from package.json', () =>
     request(app.getHttpServer()).get('/api/health').expect(200).expect((res) => {
-      expect(res.body.status).toBe('ok');
+      expect(res.body).toEqual({ status: 'ok', version: '0.1.0' });
     }));
 
   it('POST /api/items creates an item and GET returns it', async () => {
