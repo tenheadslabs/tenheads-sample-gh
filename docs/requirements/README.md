@@ -1,3 +1,6 @@
-# Requirements
+# THG requirements
 
-One file per requirement, written by Tenheads. None yet.
+Every requirement of this project, one file per area. Maintained by Tenheads; ask the PM agent for changes.
+
+| Area | Requirements | Status |
+|---|---|---|
